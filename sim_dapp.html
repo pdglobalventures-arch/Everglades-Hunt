@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <pre id="logOutput"></pre>
+    <script>
+        const ADMIN_WALLET = "CGcnrXGA2ZNUkA1yn9h2BQQGMj3M6qnyp1t3EBzESn93";
+
+        // 1. Mock Wallets
+        const players = [
+            { id: "Player 1", balance: 1.0 },
+            { id: "Player 2", balance: 1.0 }
+        ];
+        const admin = { id: "Admin Treasury", address: ADMIN_WALLET, balance: 0.0 };
+        const pda = { id: "Tournament PDA", balance: 0.0 }; // PDA initialized
+
+        const logs = [];
+        function log(msg) {
+            logs.push(msg);
+            document.getElementById('logOutput').textContent = logs.join('\n');
+        }
+
+        log("--- STARTING SIMULATION: POND DUEL (1v1) ---");
+
+        // 2. Buy-in (0.1 SOL)
+        const ENTRY_FEE = 0.1;
+        log(`>>> EXECUTE BUY-INS (${ENTRY_FEE} SOL each)...`);
+
+        players.forEach(p => {
+            if (p.balance >= ENTRY_FEE) {
+                p.balance -= ENTRY_FEE;
+                pda.balance += ENTRY_FEE;
+                log(`- ${p.id} paid ${ENTRY_FEE} SOL. Balance: ${p.balance.toFixed(4)}`);
+            } else {
+                log(`! ${p.id} insufficient funds.`);
+            }
+        });
+
+        log(`PDA Balance: ${pda.balance.toFixed(4)} SOL`);
+
+        // 3. Match Logic
+        log("\n... MATCH IN PROGRESS (60s) ...");
+        const winnerIndex = Math.floor(Math.random() * 2);
+        const winner = players[winnerIndex];
+        log(`>>> MATCH ENDED. Winner: ${winner.id}`);
+
+        // 4. Rake & Payout
+        log("\n>>> EXECUTING SMART CONTRACT LOGIC...");
+
+        const totalPot = pda.balance; // Should be 0.2
+        const rakeAmount = totalPot * 0.10; // 10%
+        const prizeAmount = totalPot - rakeAmount; // 90%
+
+        // Transfer Rake to Admin
+        pda.balance -= rakeAmount;
+        admin.balance += rakeAmount;
+        log(`- Rake Transferred: ${rakeAmount.toFixed(4)} SOL to Admin (${admin.address}).`);
+
+        // Transfer Prize to Winner
+        pda.balance -= prizeAmount;
+        winner.balance += prizeAmount;
+        log(`- Prize Transferred: ${prizeAmount.toFixed(4)} SOL to ${winner.id}.`);
+
+        // 5. Final Report
+        log("\n--- FINAL RESULTS ---");
+        log("------------------------------------------------");
+        players.forEach(p => log(`${p.id}: \t${p.balance.toFixed(4)} SOL`));
+        log(`${admin.id}: \t${admin.balance.toFixed(4)} SOL`);
+        log(`${pda.id}: \t\t${pda.balance.toFixed(4)} SOL`);
+        log("------------------------------------------------");
+    </script>
+</body>
+
+</html>

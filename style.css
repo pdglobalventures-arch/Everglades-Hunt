@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+  font-family: 'Roboto Mono', monospace;
+  color: #fff;
+}
+
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: none;
+  /* Hide cursor for immersion */
+}
+
+/* ─── Start Screen (Swamp Theme) ─── */
+.start-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+
+  /* Transparent overlay so we see the Everglades background */
+  background: rgba(0, 20, 0, 0.4);
+  backdrop-filter: blur(2px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+
+.start-screen h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(24px, 5vw, 64px);
+  color: #c7d6ad;
+  /* Pale moss green */
+  text-shadow: 4px 4px 0px #0a1f0a;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.start-screen .subtitle {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 18px;
+  color: #8fbc8f;
+  /* Dark sea green */
+  margin-bottom: 60px;
+  letter-spacing: 2px;
+}
+
+.solana-btn {
+  background: #2e4a2e;
+  /* Swamp green */
+  border: 2px solid #556b2f;
+  /* Olive drab */
+  color: #e0eee0;
+  padding: 16px 32px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 0 #1a2f1a;
+  text-transform: uppercase;
+}
+
+.solana-btn:hover {
+  background: #3d5e3d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1a2f1a;
+}
+
+.solana-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #1a2f1a;
+}
+
+.click-prompt {
+  margin-top: 40px;
+  font-size: 14px;
+  color: #666;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* ─── HUD ─── */
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hud-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #888;
+  margin-bottom: 4px;
+}
+
+.hud-value {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 20px;
+  color: #fff;
+}
+
+.hud-value.balance {
+  color: #ffe44d;
+}
+
+.hud-value.ammo {
+  color: #14F195;
+  letter-spacing: 4px;
+}
+
+.hud-btn.exit-btn {
+  position: absolute;
+  top: 20px;
+  right: 375px;
+  background: rgba(100, 0, 0, 0.6);
+  color: #ffcccc;
+  border: 2px solid #ff3333;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 100;
+  pointer-events: all;
+  /* HUD has pointer-events: none by default */
+}
+
+.hud-btn.exit-btn:hover {
+  background: rgba(200, 0, 0, 0.8);
+  color: white;
+}
+
+/* ─── Sidebar Buttons (Moved to vertically centered left) ─── */
+.top-left-btns {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  background: rgba(40, 60, 40, 0.8);
+  border-color: #556b2f;
+}
+
+/* ─── Side Panels (Shop/Leaderboard) ─── */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 340px;
+  background: rgba(10, 20, 10, 0.95);
+  /* Deep swamp overlay */
+  border-left: 2px solid #2e4a2e;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-panel.open {
+  transform: translateX(0);
+}
+
+.panel-header {
+  padding: 20px;
+  background: #1a2f1a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2e4a2e;
+}
+
+.panel-header h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  margin: 0;
+  color: #c7d6ad;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #fff;
+}
+
+.panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.panel-list li {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Shop Items */
+.shop-item {
+  display: flex !important;
+  /* Override standard list flex */
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 !important;
+}
+
+.item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 2px solid #444;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #e0eee0;
+}
+
+.item-cost {
+  font-size: 12px;
+  color: #ffe44d;
+}
+
+/* Shop Buttons */
+.shop-action-btn {
+  padding: 6px 12px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.shop-action-btn.buyABLE {
+  background: #14F195;
+  color: #000;
+}
+
+.shop-action-btn.locked {
+  background: #444;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.shop-action-btn.owned {
+  background: #2e4a2e;
+  color: #fff;
+}
+
+.shop-action-btn.equip {
+  background: #556b2f;
+  color: #fff;
+  border: 1px solid #8fbc8f;
+  cursor: pointer;
+}
+
+.shop-action-btn.equipped {
+  background: #c7d6ad;
+  color: #0a1f0a;
+  cursor: default;
+  border: 1px solid #c7d6ad;
+}
+
+
+/* Leaderboard Items */
+.panel-list .rank {
+  font-weight: bold;
+  color: #14F195;
+  width: 30px;
+}
+
+.panel-list .name {
+  flex: 1;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 10px;
+}
+
+.panel-list .score {
+  font-family: 'Press Start 2P', cursive;
+  color: #ffe44d;
+  font-size: 12px;
+}
+
+/* ─── Win Popup ─── */
+.win-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(10, 25, 10, 0.98);
+  border: 2px solid #556b2f;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  display: none;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.win-popup.show {
+  display: block;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ─── Bottom Bar ─── */
+.bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 10, 0, 0.8);
+  padding: 8px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  z-index: 20;
+}

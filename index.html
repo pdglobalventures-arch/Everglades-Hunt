@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Everglades Hunt – Free-to-Play</title>
+  <meta name="description"
+    content="A high-performance neo-retro duck shooter. Free to play, global leaderboards, and cosmetic shop.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD Overlay -->
+  <div class="hud">
+    <!-- Left: Score/Balance -->
+    <div class="hud-item">
+      <div class="hud-label">SWAMP COINS</div>
+      <!-- Coin Icon + Value -->
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:24px;">🪙</span>
+        <span id="balance" class="hud-value balance">0</span>
+      </div>
+    </div>
+
+    <!-- Center: Ducks Shot (Only visible in game usually, but here always) -->
+    <div class="hud-item" style="position:absolute; left:50%; transform:translateX(-50%); top:16px;">
+      <div class="hud-label">DUCKS SHOT</div>
+      <span id="scoreDisplay" class="hud-value" style="color:#fff; font-size:24px;">0</span>
+    </div>
+
+    <!-- Right: Ammo -->
+    <div class="hud-item">
+      <div class="hud-label">AMMO</div>
+      <div id="hud-top-right">
+        <span id="ammo" class="hud-value ammo">●●●</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Start Screen -->
+  <div class="start-screen" id="startScreen">
+    <h1>EVERGLADES HUNT</h1>
+    <div class="subtitle">FREE TO PLAY</div>
+
+    <button id="enterBtn" class="solana-btn">ENTER THE EVERGLADES</button>
+
+    <div class="click-prompt" id="startPrompt" style="display:none;">CLICK TO ENTER LOBBY</div>
+  </div>
+
+  <!-- In-Game HUD (Only visible during game) -->
+  <div id="gameHUD" class="hud" style="display:none;">
+    <button id="endHuntBtn" class="hud-btn exit-btn">EXIT SWAMP</button>
+  </div>
+
+  <!-- Lobby Interface -->
+  <div id="lobbyScreen" class="lobby-screen" style="display:none;">
+    <h2>SELECT MODE</h2>
+    <div class="lobby-cards">
+      <div class="lobby-card" data-mode="POND_DUEL">
+        <h3>POND DUEL</h3>
+        <p>1v1</p>
+        <div class="entry-badge">FREE</div>
+      </div>
+      <div class="lobby-card" data-mode="WHALE_DUEL">
+        <h3>WHALE DUEL</h3>
+        <p>1v1 PRO</p>
+        <div class="entry-badge">FREE</div>
+      </div>
+      <div class="lobby-card" data-mode="SWAMP_SQUAD">
+        <h3>SWAMP SQUAD</h3>
+        <p>5-Player FFA</p>
+        <div class="entry-badge">FREE</div>
+      </div>
+    </div>
+    <div id="matchStatus" class="match-status"></div>
+  </div>
+
+  <!-- Top Left Buttons -->
+  <div class="top-left-btns">
+    <button id="shopBtn" class="icon-btn" aria-label="Open Shop">🛒</button>
+    <button id="trophyBtn" class="icon-btn" aria-label="Open Leaderboard">🏆</button>
+  </div>
+
+  <!-- Shop Panel -->
+  <aside id="shopPanel" class="side-panel">
+    <div class="panel-header">
+      <h2>SWAMP SHOP</h2>
+      <button id="shopCloseBtn" class="close-btn">X</button>
+    </div>
+    <ul id="shopList" class="panel-list">
+      <!-- Populated by JS -->
+    </ul>
+  </aside>
+
+  <!-- Leaderboard Panel -->
+  <aside id="leaderboard" class="side-panel">
+    <div class="panel-header">
+      <h2>TOP HUNTERS</h2>
+      <button id="lbCloseBtn" class="close-btn">X</button>
+    </div>
+    <ol id="lbList" class="panel-list">
+      <!-- Populated by JS -->
+    </ol>
+  </aside>
+
+
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
